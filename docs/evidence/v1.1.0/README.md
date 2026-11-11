@@ -1,6 +1,6 @@
 # v1.1.0 evidence — live Snowflake account, 2026-10-23
 
-Every file here was produced against the live trial account before it ends (2026-11-11), so the
+Every file here was produced against the live trial account before it ended (2026-11-11), so the
 results stay checkable afterwards. Plain-language guide:
 [How the amounts in an answer are checked](../../explainers/how_answer_amounts_are_checked.md).
 

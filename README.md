@@ -25,7 +25,7 @@ An accounts-payable data platform built entirely inside **Snowflake**: invoices 
 - 🧪 **CI evaluation gate** — a **21-question** golden set (core questions, rephrasings, edge cases, deliberately ambiguous questions, a search question, a hallucination trap, a vendor overdue total and a BR-004 review question) is scored by Snowflake's native **LLM judge** in GitHub Actions; a drop below the recorded baseline fails the build
 - 🛡️ **BR-004 data-quality guardrail** — a Data Metric Function flags invoices over **USD 500,000** at the invoice-date exchange rate, with a Finance-owned tolerance, a review queue and a daily email alert; proven on seeded boundary cases, then run live for 10 days
 - 🚀 **Re-runnable deploy** — a deploy runner plus a written checklist and a **38-point grant check** rebuild the account
-- 🗂️ **Preserved evidence** — the live results are kept in `docs/evidence/`, so they outlive the trial account (it ends 2026-11-11)
+- 🗂️ **Preserved evidence** — the live results are kept in `docs/evidence/`, so they outlive the trial account (it ended 2026-11-11)
 - 🏭 **Production path mapped out** — Openflow connectors for the real ERP feeds, Snowflake Intelligence for finance users, a nightly evaluation, an always-on guardrail and static-IP CI runners (Roadmap → Production options)
 
 #### 🔁 Found → Fixed → Proven (v1.1.0)
@@ -46,7 +46,7 @@ An accounts-payable data platform built entirely inside **Snowflake**: invoices 
 [![Data Quality](https://img.shields.io/badge/Data_Quality-DMF_%2B_Alerts-29B5E8?style=for-the-badge&logo=snowflake&logoColor=white)](https://docs.snowflake.com/en/user-guide/data-quality-intro)
 [![Python](https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI_%2B_Live_Eval-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/deepan-mehta-analytics/snowflake-cortex-ai/actions)
-[![Status](https://img.shields.io/badge/Status-Live_on_Snowflake_until_2026--11--11-brightgreen?style=for-the-badge)](https://github.com/deepan-mehta-analytics/snowflake-cortex-ai)
+[![Status](https://img.shields.io/badge/Status-Released_%E2%80%94_Snowflake_trial_ended_2026--11--11-blue?style=for-the-badge)](https://github.com/deepan-mehta-analytics/snowflake-cortex-ai)
 
 [![CI](https://github.com/deepan-mehta-analytics/snowflake-cortex-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/deepan-mehta-analytics/snowflake-cortex-ai/actions/workflows/ci.yml)
 [![Live eval](https://github.com/deepan-mehta-analytics/snowflake-cortex-ai/actions/workflows/live-eval.yml/badge.svg)](https://github.com/deepan-mehta-analytics/snowflake-cortex-ai/actions/workflows/live-eval.yml)
@@ -423,7 +423,7 @@ python -m pytest tests/      # 90 tests: deploy manifest/runner and SQL rules, a
 
 ## 📊 Results / Performance
 
-Deployed and evaluated end-to-end against a live Snowflake trial account: first deployed 2026-07-16, with the MCP, guardrail and CI evaluation results below from 2026-10-02 → 2026-10-23. The trial account ends **2026-11-11**; the files behind these numbers are kept in [`docs/evidence/v1.0.0/`](docs/evidence/v1.0.0/README.md) and [`docs/evidence/v1.1.0/`](docs/evidence/v1.1.0/README.md), so they stay checkable afterwards.
+Deployed and evaluated end-to-end against a live Snowflake trial account: first deployed 2026-07-16, with the MCP, guardrail and CI evaluation results below from 2026-10-02 → 2026-10-23. The trial account ended on **2026-11-11** (the CI identity and guardrail objects were removed and the pipeline suspended on 2026-11-10); the files behind these numbers are kept in [`docs/evidence/v1.0.0/`](docs/evidence/v1.0.0/README.md) and [`docs/evidence/v1.1.0/`](docs/evidence/v1.1.0/README.md), so they stay checkable after the trial.
 
 🔁 **v1.1.0 — exact totals, Found → Fixed → Proven** (2026-10-23, 21 questions):
 
@@ -560,11 +560,11 @@ A test Dynamic Table over the fixture also proved that DMF results on a Dynamic 
 - [x] `v1.0.0` — Deterministic, documented demo: "overdue" measured against a fixed reporting date (2025-06-30) instead of today's date, a re-runnable deploy runner with a checklist and grant check, a 19-question golden set, amount totals computed in SQL, and a committed evidence snapshot that outlives the trial account (shipped 2026-10-19)
 - [x] `v1.1.0` — Exact totals: `invoice_totals` and `review_status` stored-procedure tools, answer amounts checked against tool results (checks B and C), a 21-question golden set, and before/after evidence for q11 (shipped 2026-10-23)
 
-💡 **Possible next steps** (not scheduled; the trial account ends 2026-11-11):
+💡 **Possible next steps** (not scheduled; the trial account ended 2026-11-11):
 - Cheaper evaluation after the trial — free deterministic checks (counts and totals against the answer keys) on every push, and the paid LLM judge only before a release
 - BR-004 historical-baseline tolerance (rolling average with seasonality) once there is invoice history, replacing the fixed N = 2
 
-🏭 **Production options** — designed for, need a paid plan. This demo ran on a Snowflake trial account (ends 2026-11-11), so these are not built here; the live results are kept in `docs/evidence/`. Labels: **Built** = running and verified above · **Production option** = the path a paying deployment takes.
+🏭 **Production options** — designed for, need a paid plan. This demo ran on a Snowflake trial account (ended 2026-11-11), so these are not built here; the live results are kept in `docs/evidence/`. Labels: **Built** = running and verified above · **Production option** = the path a paying deployment takes.
 - **Real ERP ingestion (Openflow):** replace the synthetic bronze tables with Snowflake Openflow connectors — Oracle change data capture (GA 2026-02-27) and Workday (Report-as-a-Service); SAP and Baan through a partner connector or scheduled file drops. They land in the same `bronze.*` tables, so Silver and everything above stay unchanged
 - **Business users in Snowflake Intelligence:** publish `ap_invoice_agent` to Snowflake Intelligence as finance's chat front end; the procedure tools and grants carry over (check C stays in this repo's client)
 - **Scheduled evaluation:** a nightly schedule on `live-eval.yml` against the same baseline, so model drift under `auto` is caught within a day, not only on agent/SQL/eval pushes. Built here: the on-demand gate, run for every release and then switched off with `LIVE_EVAL_ENABLED = false` (since 2026-10-19, on only for the two v1.1.0 runs on 2026-10-23)

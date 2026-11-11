@@ -1,6 +1,6 @@
 # v1.0.0 evidence — live Snowflake account, 2026-10-19
 
-Every file here was produced against the live trial account before it ends (2026-11-11), so the results stay checkable afterwards.
+Every file here was produced against the live trial account before it ended (2026-11-11), so the results stay checkable afterwards.
 
 | File | What it proves | Run / date |
 |---|---|---|
